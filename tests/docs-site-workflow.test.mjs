@@ -25,3 +25,10 @@ test('docs site publishes only on a push to main', () => {
   expect(deploy).toMatch(/^ {4}needs: build$/m);
   expect(deploy).toMatch(/actions\/deploy-pages@v5/);
 });
+
+test('artifact-only builds cannot cancel pending main publications', () => {
+  expect(workflow).toContain(
+    "group: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'pages' || format('pages-artifact-{0}', github.run_id) }}"
+  );
+  expect(workflow).toContain('cancel-in-progress: false');
+});
