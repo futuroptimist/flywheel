@@ -1,6 +1,11 @@
 name: Build Docs Site
 on:
   push:
+    branches: [main]
+    paths:
+      - 'docs-site/**'
+      - '.github/workflows/docs-site.yml'
+  pull_request:
     paths:
       - 'docs-site/**'
       - '.github/workflows/docs-site.yml'
@@ -12,7 +17,8 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  # Artifact-only builds must not replace a waiting publication.
+  group: ${{ github.event_name == 'push' && github.ref == 'refs/heads/main' && 'pages' || format('pages-artifact-{0}', github.run_id) }}
   cancel-in-progress: false
 
 jobs:
@@ -27,11 +33,13 @@ jobs:
           cd docs-site
           npm install --no-audit --no-fund
           npm run build
-      - uses: actions/upload-pages-artifact@v3
+          test -s dist/index.html
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: docs-site/dist
 
   deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
     needs: build
     runs-on: ubuntu-latest
     environment:
@@ -39,4 +47,4 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
