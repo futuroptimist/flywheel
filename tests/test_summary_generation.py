@@ -12,6 +12,8 @@ def test_summary_generation(monkeypatch):
     monkeypatch.setattr(crawler, "_default_branch", lambda *a, **kw: "main")
     monkeypatch.setattr(crawler, "_fetch_file", lambda *a, **kw: "")
     monkeypatch.setattr(crawler, "_list_workflows", lambda *a, **kw: set())
+    monkeypatch.setattr(crawler, "_tree_paths", lambda *a, **kw: ([], False))
+    monkeypatch.setattr(crawler, "_secret_scanning", lambda *a, **kw: None)
     monkeypatch.setattr(
         crawler, "_latest_commit", lambda *a, **kw: ("deadbee", "2024-01-01")
     )
@@ -28,7 +30,9 @@ def test_summary_generation(monkeypatch):
     assert "❌ (88%)" in summary
     assert "(95%)" in summary
     assert "✅ (88%)" not in summary
-    assert "—" not in summary
+    coverage = summary.split("## Coverage & Installer", 1)[1]
+    coverage = coverage.split("## Security & Dependency Health", 1)[0]
+    assert "—" not in coverage
     assert (
         "| **[foo/bar](https://github.com/foo/bar)** | main | `deadbee` | ✅ |"
         in summary
@@ -58,6 +62,8 @@ def test_summary_marks_trunk_unknown(monkeypatch):
     monkeypatch.setattr(crawler, "_default_branch", lambda *a, **kw: "main")
     monkeypatch.setattr(crawler, "_fetch_file", lambda *a, **kw: "")
     monkeypatch.setattr(crawler, "_list_workflows", lambda *a, **kw: set())
+    monkeypatch.setattr(crawler, "_tree_paths", lambda *a, **kw: ([], False))
+    monkeypatch.setattr(crawler, "_secret_scanning", lambda *a, **kw: None)
     monkeypatch.setattr(
         crawler, "_latest_commit", lambda *a, **kw: ("deadbee", "2024-01-01")
     )
@@ -100,6 +106,8 @@ def test_summary_generation_missing_commit(monkeypatch):
         lambda *a, **kw: None,
     )
     monkeypatch.setattr(crawler, "_list_workflows", lambda *a, **kw: set())
+    monkeypatch.setattr(crawler, "_tree_paths", lambda *a, **kw: ([], False))
+    monkeypatch.setattr(crawler, "_secret_scanning", lambda *a, **kw: None)
     monkeypatch.setattr(crawler, "_detect_installer", lambda *a, **kw: "none")
     monkeypatch.setattr(crawler, "_has_file", lambda *a, **kw: False)
     monkeypatch.setattr(crawler, "_repo_stats", lambda *a, **kw: (0, 0))

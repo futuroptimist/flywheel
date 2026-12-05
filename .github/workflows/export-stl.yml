@@ -10,7 +10,7 @@ jobs:
     permissions:
       contents: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0 # v7.0.0
         with:
           fetch-depth: 0
       - name: Install OpenSCAD
@@ -21,8 +21,8 @@ jobs:
       - name: Commit STL models
         if: github.ref == 'refs/heads/main'
         run: |
-          git config user.name github-actions
-          git config user.email github-actions@github.com
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add stl/**/*.stl || true
           if git diff --cached --quiet; then
             echo "No STL changes to commit"
