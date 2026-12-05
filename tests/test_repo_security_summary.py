@@ -112,6 +112,18 @@ def test_canonical_crawl_rewrites_security_section_without_losing_it(
         ),
         ({WORKFLOW: CODEQL}, True, (None, None, None)),
         ({WORKFLOW: "jobs: [not a valid"}, False, (False, None, False)),
+        ({WORKFLOW: "name: Missing jobs"}, False, (False, None, False)),
+        ({WORKFLOW: "jobs: {lint: {steps: 1}}"}, False, (False, None, False)),
+        (
+            {WORKFLOW: "jobs: {lint: {steps: [broken]}}"},
+            False,
+            (False, None, False),
+        ),
+        (
+            {WORKFLOW: "jobs: {lint: {steps: [{run: echo CodeQL}]}}"},
+            False,
+            (False, False, False),
+        ),
     ],
 )
 def test_security_unknown_is_distinct_from_absence(files, truncated, expected):
@@ -135,3 +147,19 @@ def test_initial_and_retry_use_same_crawler_without_second_writer():
     retry = commit.split("git reset --hard origin/main", 1)[1]
     assert generate == retry.strip().splitlines()[0].strip()
     assert not (workflows / "security-scan.yml").exists()
+
+
+def test_non_array_tree_cannot_establish_file_absence():
+    session = SecuritySession({})
+    original_get = session.get
+
+    def get(url, **kwargs):
+        if "/git/trees/review?" in url:
+            return DummyResp(200, json_data={"tree": {}, "truncated": False})
+        return original_get(url, **kwargs)
+
+    session.get = get
+    info = RepoCrawler(["demo/repo@review"], session=session).crawl()[0]
+    observed = (info.dependabot, info.codeql_workflow, info.snyk_badge)
+    assert observed == (None,) * 3
+    assert info.secret_scanning is True
