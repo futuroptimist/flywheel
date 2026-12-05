@@ -194,7 +194,10 @@ class RepoCrawler:
         info.secret_scanning = self._secret_scanning(info.name)
         if paths is None:
             return
-        info.dependabot = ".github/dependabot.yml" in paths
+        info.dependabot = any(
+            path in paths
+            for path in (".github/dependabot.yml", ".github/dependabot.yaml")
+        )
         workflows = [
             path
             for path in paths
@@ -221,7 +224,8 @@ class RepoCrawler:
             if body is not None:
                 info.snyk_badge = bool(
                     re.search(
-                        r"!\[[^]\r\n]*\]\([^\s)]*snyk[^\s)]*\)",
+                        r"!\[[^]\r\n]*\]\([^\s)]*snyk[^\s)]*"
+                        r"""(?:[ 	]+(?:"[^"]*"|'[^']*'|\([^)]*\)))?[ 	]*\)""",
                         body,
                         re.I,
                     )
@@ -1033,6 +1037,7 @@ class RepoCrawler:
                 "✅ detected, ❌ not detected in readable evidence, "
                 "— unavailable. "
                 "CodeQL checks workflow files, not GitHub default setup. "
+                "Dependabot checks for a config on the selected ref. "
                 "Snyk checks README badges only.",
                 "",
                 "| Repo | Dependabot | Secret Scanning | CodeQL workflow | "

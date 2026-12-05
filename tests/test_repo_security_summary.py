@@ -65,8 +65,8 @@ def test_canonical_crawl_rewrites_security_section_without_losing_it(
 ):
     session = SecuritySession(
         {
-            ".github/dependabot.yml": "version: 2",
-            "README.md": "No CodeQL badge. ![Snyk](https://snyk.io/badge.svg)",
+            ".github/dependabot.yaml": "version: 2",
+            "README.md": ('![Snyk](https://snyk.io/badge.svg "Snyk")'),
             WORKFLOW: CODEQL,
         }
     )
@@ -163,3 +163,15 @@ def test_non_array_tree_cannot_establish_file_absence():
     observed = (info.dependabot, info.codeql_workflow, info.snyk_badge)
     assert observed == (None,) * 3
     assert info.secret_scanning is True
+
+
+def test_yml_and_titleless_badge_remain_supported():
+    session = SecuritySession(
+        {
+            ".github/dependabot.yml": "version: 2",
+            "README.md": "![Snyk](https://snyk.io/badge.svg)",
+        }
+    )
+    info = RepoCrawler(["demo/repo@review"], session=session).crawl()[0]
+    assert info.dependabot is True
+    assert info.snyk_badge is True
