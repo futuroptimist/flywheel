@@ -6,11 +6,11 @@ This table tracks which flywheel features each related repository has adopted.
 ## Basics
 | Repo | Branch | Commit | Trunk | Stars | Open Issues | Last-Updated (UTC) |
 | ---- | ------ | ------ | ----- | ----- | ----------- | ----------------- |
-| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | main | `67f902f` | ✅ | 3 | 2 | 2026-12-05 |
+| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | main | `9c87513` | ✅ | 3 | 1 | 2026-12-05 |
 | [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | main | `89e0a2b` | n/a | 0 | 0 | 2026-12-05 |
 | [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | main | `f937fc1` | ✅ | 4 | 34 | 2026-12-05 |
 | [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | main | `0dc0ec3` | ✅ | 7 | 33 | 2026-12-03 |
-| [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | main | `1fcb4d8` | ✅ | 1 | 9 | 2026-12-05 |
+| [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | main | `63ac71c` | ✅ | 1 | 8 | 2026-12-05 |
 | [futuroptimist/f2clipboard](https://github.com/futuroptimist/f2clipboard) | main | `cd16334` | ✅ | 2 | 0 | 2026-12-01 |
 | [futuroptimist/axel](https://github.com/futuroptimist/axel) | main | `9fd40be` | ✅ | 1 | 11 | 2026-11-21 |
 | [futuroptimist/sigma](https://github.com/futuroptimist/sigma) | main | `a95a9b2` | ✅ | 4 | 0 | 2026-08-09 |
