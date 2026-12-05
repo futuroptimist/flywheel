@@ -1,1 +1,5 @@
 webapp/static/js/OBJLoader.js
+
+# Keep the browser modules byte-for-byte identical to the locked Three.js build.
+webapp/static/js/three.core.min.js
+webapp/static/js/three.module.min.js
