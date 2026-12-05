@@ -6,7 +6,7 @@ This table tracks which flywheel features each related repository has adopted.
 ## Basics
 | Repo | Branch | Commit | Trunk | Stars | Open Issues | Last-Updated (UTC) |
 | ---- | ------ | ------ | ----- | ----- | ----------- | ----------------- |
-| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | main | `bc8c24f` | ✅ | 3 | 9 | 2026-12-05 |
+| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | main | `4bb86be` | n/a | 3 | 8 | 2026-12-05 |
 | [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | main | `7e7adeb` | n/a | 0 | 0 | 2026-12-05 |
 | [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | main | `f937fc1` | ✅ | 4 | 34 | 2026-12-05 |
 | [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | main | `0dc0ec3` | ✅ | 7 | 33 | 2026-12-03 |
