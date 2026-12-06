@@ -6,17 +6,17 @@ This table tracks which flywheel features each related repository has adopted.
 ## Basics
 | Repo | Branch | Commit | Trunk | Stars | Open Issues | Last-Updated (UTC) |
 | ---- | ------ | ------ | ----- | ----- | ----------- | ----------------- |
-| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | main | `9c87513` | ✅ | 3 | 1 | 2026-12-05 |
-| [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | main | `89e0a2b` | n/a | 0 | 0 | 2026-12-05 |
-| [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | main | `f937fc1` | ✅ | 4 | 34 | 2026-12-05 |
-| [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | main | `0dc0ec3` | ✅ | 7 | 33 | 2026-12-03 |
-| [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | main | `63ac71c` | ✅ | 1 | 8 | 2026-12-05 |
+| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | main | `fb2489c` | ✅ | 3 | 1 | 2026-12-06 |
+| [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | main | `1578282` | n/a | 0 | 0 | 2026-12-06 |
+| [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | main | `4a60903` | ✅ | 4 | 34 | 2026-12-06 |
+| [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | main | `19b4953` | ✅ | 7 | 33 | 2026-12-06 |
+| [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | main | `549187b` | ✅ | 1 | 1 | 2026-12-05 |
 | [futuroptimist/f2clipboard](https://github.com/futuroptimist/f2clipboard) | main | `cd16334` | ✅ | 2 | 0 | 2026-12-01 |
 | [futuroptimist/axel](https://github.com/futuroptimist/axel) | main | `9fd40be` | ✅ | 1 | 11 | 2026-11-21 |
 | [futuroptimist/sigma](https://github.com/futuroptimist/sigma) | main | `a95a9b2` | ✅ | 4 | 0 | 2026-08-09 |
 | [futuroptimist/gitshelves](https://github.com/futuroptimist/gitshelves) | main | `daa0618` | ✅ | 1 | 0 | 2026-11-22 |
 | [futuroptimist/wove](https://github.com/futuroptimist/wove) | main | `df44fd6` | ✅ | 1 | 0 | 2026-12-05 |
-| [futuroptimist/sugarkube](https://github.com/futuroptimist/sugarkube) | main | `61678c4` | ✅ | 1 | 14 | 2026-12-02 |
+| [futuroptimist/sugarkube](https://github.com/futuroptimist/sugarkube) | main | `37b7bfc` | ✅ | 1 | 13 | 2026-12-05 |
 | [futuroptimist/pr-reaper](https://github.com/futuroptimist/pr-reaper) | main | `9415d0c` | ✅ | 1 | 0 | 2026-08-09 |
 | [futuroptimist/jobbot3000](https://github.com/futuroptimist/jobbot3000) | main | `ba27ccb` | ✅ | 1 | 8 | 2026-11-22 |
 | [futuroptimist/danielsmith.io](https://github.com/futuroptimist/danielsmith.io) | main | `1d30276` | n/a | 1 | 8 | 2026-11-23 |
@@ -25,17 +25,17 @@ This table tracks which flywheel features each related repository has adopted.
 ## Coverage & Installer
 | Repo | Coverage | Patch | Codecov | Installer | Last-Updated (UTC) |
 | ---- | -------- | ----- | ------- | --------- | ----------------- |
-| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | ❌ | — | ✅ | 🔶 partial | 2026-12-05 |
-| [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | ❌ | — | ✅ | 🔶 partial | 2026-12-05 |
-| [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | ❌ | — | ✅ | ⚪ none | 2026-12-05 |
-| [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | ❌ | — | ✅ | pip | 2026-12-03 |
+| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | ❌ | — | ✅ | 🔶 partial | 2026-12-06 |
+| [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | ❌ | — | ✅ | 🔶 partial | 2026-12-06 |
+| [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | ❌ | — | ✅ | ⚪ none | 2026-12-06 |
+| [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | ❌ | — | ✅ | pip | 2026-12-06 |
 | [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | ❌ | — | ✅ | 🔶 partial | 2026-12-05 |
 | [futuroptimist/f2clipboard](https://github.com/futuroptimist/f2clipboard) | ❌ | — | ✅ | 🚀 uv | 2026-12-01 |
 | [futuroptimist/axel](https://github.com/futuroptimist/axel) | ❌ | — | ✅ | 🔶 partial | 2026-11-21 |
 | [futuroptimist/sigma](https://github.com/futuroptimist/sigma) | ❌ | — | ✅ | 🔶 partial | 2026-08-09 |
 | [futuroptimist/gitshelves](https://github.com/futuroptimist/gitshelves) | ❌ | — | ✅ | 🔶 partial | 2026-11-22 |
 | [futuroptimist/wove](https://github.com/futuroptimist/wove) | ❌ | — | ✅ | pip | 2026-12-05 |
-| [futuroptimist/sugarkube](https://github.com/futuroptimist/sugarkube) | ❌ | — | ✅ | 🔶 partial | 2026-12-02 |
+| [futuroptimist/sugarkube](https://github.com/futuroptimist/sugarkube) | ❌ | — | ✅ | 🔶 partial | 2026-12-05 |
 | [futuroptimist/pr-reaper](https://github.com/futuroptimist/pr-reaper) | ❌ | — | ❌ | ⚪ none | 2026-08-09 |
 | [futuroptimist/jobbot3000](https://github.com/futuroptimist/jobbot3000) | ❌ | — | ❌ | ⚪ none | 2026-11-22 |
 | [futuroptimist/danielsmith.io](https://github.com/futuroptimist/danielsmith.io) | ❌ | — | ❌ | ⚪ none | 2026-11-23 |
@@ -66,17 +66,17 @@ This table tracks which flywheel features each related repository has adopted.
 ## Policies & Automation
 | Repo | License | CI | Workflows | AGENTS.md | Code of Conduct | Contributing | Pre-commit | Last-Updated (UTC) |
 | ---- | ------- | -- | --------- | --------- | --------------- | ------------ | ---------- | ----------------- |
-| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | ✅ | ✅ | 21 | ✅ | ✅ | ✅ | ✅ | 2026-12-05 |
-| [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | ✅ | ✅ | 7 | ✅ | ✅ | ✅ | ✅ | 2026-12-05 |
-| [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | ✅ | ✅ | 13 | ✅ | ✅ | ✅ | ✅ | 2026-12-05 |
-| [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | ✅ | ✅ | 12 | ✅ | ✅ | ✅ | ✅ | 2026-12-03 |
+| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | ✅ | ✅ | 21 | ✅ | ✅ | ✅ | ✅ | 2026-12-06 |
+| [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | ✅ | ✅ | 7 | ✅ | ✅ | ✅ | ✅ | 2026-12-06 |
+| [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | ✅ | ✅ | 13 | ✅ | ✅ | ✅ | ✅ | 2026-12-06 |
+| [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | ✅ | ✅ | 12 | ✅ | ✅ | ✅ | ✅ | 2026-12-06 |
 | [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | ✅ | ✅ | 10 | ✅ | ✅ | ✅ | ✅ | 2026-12-05 |
 | [futuroptimist/f2clipboard](https://github.com/futuroptimist/f2clipboard) | ✅ | ✅ | 5 | ✅ | ✅ | ✅ | ✅ | 2026-12-01 |
 | [futuroptimist/axel](https://github.com/futuroptimist/axel) | ✅ | ✅ | 8 | ✅ | ✅ | ✅ | ✅ | 2026-11-21 |
 | [futuroptimist/sigma](https://github.com/futuroptimist/sigma) | ✅ | ✅ | 5 | ✅ | ✅ | ✅ | ✅ | 2026-08-09 |
 | [futuroptimist/gitshelves](https://github.com/futuroptimist/gitshelves) | ✅ | ✅ | 8 | ✅ | ❌ | ❌ | ❌ | 2026-11-22 |
 | [futuroptimist/wove](https://github.com/futuroptimist/wove) | ✅ | ✅ | 8 | ✅ | ✅ | ✅ | ✅ | 2026-12-05 |
-| [futuroptimist/sugarkube](https://github.com/futuroptimist/sugarkube) | ✅ | ✅ | 15 | ✅ | ✅ | ✅ | ✅ | 2026-12-02 |
+| [futuroptimist/sugarkube](https://github.com/futuroptimist/sugarkube) | ✅ | ✅ | 15 | ✅ | ✅ | ✅ | ✅ | 2026-12-05 |
 | [futuroptimist/pr-reaper](https://github.com/futuroptimist/pr-reaper) | ✅ | ✅ | 3 | ✅ | ✅ | ✅ | ❌ | 2026-08-09 |
 | [futuroptimist/jobbot3000](https://github.com/futuroptimist/jobbot3000) | ✅ | ✅ | 9 | ✅ | ❌ | ❌ | ❌ | 2026-11-22 |
 | [futuroptimist/danielsmith.io](https://github.com/futuroptimist/danielsmith.io) | ✅ | ✅ | 13 | ✅ | ❌ | ❌ | ✅ | 2026-11-23 |
@@ -85,17 +85,17 @@ This table tracks which flywheel features each related repository has adopted.
 ## Dark & Bright Pattern Scan
 | Repo | Dark Patterns | Bright Patterns | Last-Updated (UTC) |
 | ---- | ------------- | --------------- | ----------------- |
-| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | 0 | 0 | 2026-12-05 |
-| [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | 0 | 1 | 2026-12-05 |
-| [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | 0 | 0 | 2026-12-05 |
-| [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | 0 | 1 | 2026-12-03 |
+| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | 0 | 0 | 2026-12-06 |
+| [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | 0 | 1 | 2026-12-06 |
+| [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | 0 | 0 | 2026-12-06 |
+| [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | 0 | 1 | 2026-12-06 |
 | [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | 0 | 5 | 2026-12-05 |
 | [futuroptimist/f2clipboard](https://github.com/futuroptimist/f2clipboard) | 0 | 1 | 2026-12-01 |
 | [futuroptimist/axel](https://github.com/futuroptimist/axel) | 0 | 1 | 2026-11-21 |
 | [futuroptimist/sigma](https://github.com/futuroptimist/sigma) | 1 | 2 | 2026-08-09 |
 | [futuroptimist/gitshelves](https://github.com/futuroptimist/gitshelves) | 0 | 2 | 2026-11-22 |
 | [futuroptimist/wove](https://github.com/futuroptimist/wove) | 0 | 0 | 2026-12-05 |
-| [futuroptimist/sugarkube](https://github.com/futuroptimist/sugarkube) | 0 | 1 | 2026-12-02 |
+| [futuroptimist/sugarkube](https://github.com/futuroptimist/sugarkube) | 0 | 1 | 2026-12-05 |
 | [futuroptimist/pr-reaper](https://github.com/futuroptimist/pr-reaper) | 0 | 1 | 2026-08-09 |
 | [futuroptimist/jobbot3000](https://github.com/futuroptimist/jobbot3000) | 0 | 6 | 2026-11-22 |
 | [futuroptimist/danielsmith.io](https://github.com/futuroptimist/danielsmith.io) | 0 | 0 | 2026-11-23 |
