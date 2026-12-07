@@ -6,9 +6,9 @@ This table tracks which flywheel features each related repository has adopted.
 ## Basics
 | Repo | Branch | Commit | Trunk | Stars | Open Issues | Last-Updated (UTC) |
 | ---- | ------ | ------ | ----- | ----- | ----------- | ----------------- |
-| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | main | `b558419` | ✅ | 3 | 1 | 2026-12-07 |
-| [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | main | `96ff7fc` | n/a | 0 | 0 | 2026-12-07 |
-| [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | main | `67c3b44` | ✅ | 4 | 35 | 2026-12-06 |
+| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | main | `64c4bbb` | n/a | 3 | 5 | 2026-12-07 |
+| [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | main | `28d5863` | n/a | 0 | 0 | 2026-12-07 |
+| [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | main | `67c3b44` | ✅ | 4 | 36 | 2026-12-06 |
 | [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | main | `19b4953` | ✅ | 7 | 33 | 2026-12-06 |
 | [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | main | `549187b` | ✅ | 1 | 1 | 2026-12-05 |
 | [futuroptimist/f2clipboard](https://github.com/futuroptimist/f2clipboard) | main | `cd16334` | ✅ | 2 | 0 | 2026-12-01 |
