@@ -30,7 +30,7 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "three": "^0.185.0"
+    "three": "^0.187.0"
   },
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24"
