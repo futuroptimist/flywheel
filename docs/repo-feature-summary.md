@@ -6,12 +6,12 @@ This table tracks which flywheel features each related repository has adopted.
 ## Basics
 | Repo | Branch | Commit | Trunk | Stars | Open Issues | Last-Updated (UTC) |
 | ---- | ------ | ------ | ----- | ----- | ----------- | ----------------- |
-| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | main | `95c6b64` | n/a | 3 | 6 | 2026-12-16 |
+| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | main | `09e951f` | n/a | 3 | 6 | 2026-12-17 |
 | [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | main | `6253750` | ✅ | 0 | 0 | 2026-12-15 |
 | [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | main | `5098421` | ✅ | 4 | 36 | 2026-12-15 |
 | [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | main | `19b4953` | ❌ | 7 | 32 | 2026-12-06 |
 | [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | main | `ada2db6` | ✅ | 1 | 2 | 2026-12-10 |
-| [futuroptimist/f2clipboard](https://github.com/futuroptimist/f2clipboard) | main | `ceaaf24` | ✅ | 2 | 0 | 2026-12-12 |
+| [futuroptimist/f2clipboard](https://github.com/futuroptimist/f2clipboard) | main | `ceaaf24` | ✅ | 2 | 2 | 2026-12-12 |
 | [futuroptimist/axel](https://github.com/futuroptimist/axel) | main | `d505b05` | ✅ | 1 | 3 | 2026-12-07 |
 | [futuroptimist/sigma](https://github.com/futuroptimist/sigma) | main | `a95a9b2` | ✅ | 4 | 0 | 2026-08-09 |
 | [futuroptimist/gitshelves](https://github.com/futuroptimist/gitshelves) | main | `daa0618` | ✅ | 1 | 0 | 2026-11-22 |
@@ -25,7 +25,7 @@ This table tracks which flywheel features each related repository has adopted.
 ## Coverage & Installer
 | Repo | Coverage | Patch | Codecov | Installer | Last-Updated (UTC) |
 | ---- | -------- | ----- | ------- | --------- | ----------------- |
-| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | ❌ | — | ✅ | 🔶 partial | 2026-12-16 |
+| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | ❌ | — | ✅ | 🔶 partial | 2026-12-17 |
 | [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | ❌ | — | ✅ | 🔶 partial | 2026-12-15 |
 | [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | ❌ | — | ✅ | ⚪ none | 2026-12-15 |
 | [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | ❌ | — | ✅ | pip | 2026-12-06 |
@@ -66,7 +66,7 @@ This table tracks which flywheel features each related repository has adopted.
 ## Policies & Automation
 | Repo | License | CI | Workflows | AGENTS.md | Code of Conduct | Contributing | Pre-commit | Last-Updated (UTC) |
 | ---- | ------- | -- | --------- | --------- | --------------- | ------------ | ---------- | ----------------- |
-| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | ✅ | ✅ | 21 | ✅ | ✅ | ✅ | ✅ | 2026-12-16 |
+| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | ✅ | ✅ | 21 | ✅ | ✅ | ✅ | ✅ | 2026-12-17 |
 | [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | ✅ | ✅ | 7 | ✅ | ✅ | ✅ | ✅ | 2026-12-15 |
 | [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | ✅ | ✅ | 15 | ✅ | ✅ | ✅ | ✅ | 2026-12-15 |
 | [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | ✅ | ✅ | 12 | ✅ | ✅ | ✅ | ✅ | 2026-12-06 |
@@ -85,7 +85,7 @@ This table tracks which flywheel features each related repository has adopted.
 ## Dark & Bright Pattern Scan
 | Repo | Dark Patterns | Bright Patterns | Last-Updated (UTC) |
 | ---- | ------------- | --------------- | ----------------- |
-| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | 0 | 0 | 2026-12-16 |
+| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | 0 | 0 | 2026-12-17 |
 | [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | 0 | 1 | 2026-12-15 |
 | [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | 0 | 0 | 2026-12-15 |
 | [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | 0 | 1 | 2026-12-06 |
