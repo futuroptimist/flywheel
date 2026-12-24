@@ -23,7 +23,7 @@ the Three.js loader renders models with consistent shading.
 
 ## Running Locally
 
-Ensure Node.js 20 or newer is installed. Then run:
+Use a [supported Node.js version](../README.md#testing). Then run:
 
 ```bash
 uv pip install -r requirements.txt

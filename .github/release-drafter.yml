@@ -1,4 +1,7 @@
 name-template: 'v$RESOLVED_VERSION'
+tag-template: 'v$RESOLVED_VERSION'
+template: |
+  $CHANGES
 version-template: '$MAJOR.$MINOR.$PATCH'
 change-template: '- $TITLE (#$NUMBER)'
 no-changes-template: 'No changes'

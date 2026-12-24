@@ -53,7 +53,8 @@ contributor.
 
 ## Testing
 
-Ensure you have Node.js 20+ installed.
+For the JavaScript tooling, use Node.js 20.19 or newer on the 20.x line,
+22.13 or newer on the 22.x line, or Node.js 24 or newer. CI uses Node.js 20.x.
 
 Run the full test suite before committing:
 

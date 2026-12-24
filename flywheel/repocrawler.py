@@ -8,9 +8,10 @@ from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 from typing import Iterable, List, Optional
-from urllib.parse import urlparse
+from urllib.parse import quote, urlparse
 
 import requests
+import yaml
 from requests import RequestException
 
 try:  # pragma: no cover - optional dependency
@@ -45,6 +46,10 @@ class RepoInfo:
     commit_date: Optional[str] = None
     dark_pattern_count: int = 0
     bright_pattern_count: int = 0
+    dependabot: Optional[bool] = None
+    secret_scanning: Optional[bool] = None
+    codeql_workflow: Optional[bool] = None
+    snyk_badge: Optional[bool] = None
 
 
 class RepoCrawler:
@@ -95,29 +100,136 @@ class RepoCrawler:
         "frontend/Dockerfile",
     )
 
-    def _list_files(self, repo: str, branch: str) -> list[str]:
-        base = "https://api.github.com/repos/"
-        url = f"{base}{repo}/git/trees/{branch}?recursive=1"
+    def _tree_paths(self, repo: str, branch: str) -> tuple[list[str], bool]:
+        """Return tree paths and whether the API proved completeness."""
+        ref = quote(branch, safe="")
+        url = f"https://api.github.com/repos/{repo}/git/trees/{ref}"
+        url += "?recursive=1"
         try:
             resp = self.session.get(
                 url,
                 headers={"Accept": "application/vnd.github+json"},
                 timeout=10,
             )
+            if resp.status_code != 200:
+                return [], False
+            data = resp.json()
+            entries = data["tree"]
+            if not isinstance(entries, list):
+                return [], False
+            blobs = (e["path"] for e in entries if e["type"] == "blob")
+            files = sorted(blobs)
+            return files, data.get("truncated") is False
+        except (
+            RequestException,
+            ValueError,
+            KeyError,
+            TypeError,
+            AttributeError,
+        ):
+            return [], False
+
+    def _list_files(self, repo: str, branch: str) -> list[str]:
+        paths, _ = self._tree_paths(repo, branch)
+        return paths
+
+    def _exact_file(self, repo: str, branch: str, path: str) -> str | None:
+        """Read the requested ref without falling back to another branch."""
+        ref = quote(branch, safe="")
+        url = f"https://raw.githubusercontent.com/{repo}/{ref}/{quote(path)}"
+        try:
+            resp = self.session.get(url, timeout=10)
+            return resp.text if resp.status_code == 200 else None
         except RequestException:
-            return []
-        if resp.status_code == 200:
-            try:
-                data = resp.json()
-                paths = [
-                    item.get("path", "")
-                    for item in data.get("tree", [])
-                    if item.get("type") == "blob"
-                ]
-                return sorted(paths)
-            except Exception:
-                return []
-        return []
+            return None
+
+    def _secret_scanning(self, repo: str) -> bool | None:
+        """The token may lack access to this metadata."""
+        try:
+            resp = self.session.get(
+                f"https://api.github.com/repos/{repo}",
+                headers={"Accept": "application/vnd.github+json"},
+                timeout=10,
+            )
+            if resp.status_code != 200:
+                return None
+            security = resp.json()["security_and_analysis"]
+            status = security["secret_scanning"]["status"]
+        except (RequestException, ValueError, KeyError, TypeError):
+            return None
+        return (
+            {"enabled": True, "disabled": False}.get(status)
+            if isinstance(status, str)
+            else None
+        )
+
+    @staticmethod
+    def _codeql_in_workflow(text: str | None) -> bool | None:
+        if text is None:
+            return None
+        try:
+            workflow = yaml.safe_load(text)
+        except yaml.YAMLError:
+            return None
+        jobs = workflow.get("jobs") if isinstance(workflow, dict) else None
+        if not isinstance(jobs, dict):
+            return None
+        for job in jobs.values():
+            steps = job.get("steps", []) if isinstance(job, dict) else None
+            if not isinstance(steps, list):
+                return None
+            for step in steps:
+                if not isinstance(step, dict):
+                    return None
+                uses = step.get("uses")
+                if isinstance(uses, str) and re.match(
+                    r"^github/codeql-action/(?:init|analyze)@[^\s]+$",
+                    uses,
+                    re.I,
+                ):
+                    return True
+        return False
+
+    def _scan_security(self, info: RepoInfo, paths: list[str] | None) -> None:
+        info.secret_scanning = self._secret_scanning(info.name)
+        if paths is None:
+            return
+        info.dependabot = any(
+            path in paths
+            for path in (".github/dependabot.yml", ".github/dependabot.yaml")
+        )
+        workflows = [
+            path
+            for path in paths
+            if Path(path).parent.as_posix() == ".github/workflows"
+            and path.endswith((".yml", ".yaml"))
+        ]
+        repo, branch = info.name, info.branch
+        signals = [
+            self._codeql_in_workflow(self._exact_file(repo, branch, path))
+            for path in workflows
+        ]
+        if True in signals:
+            info.codeql_workflow = True
+        elif None not in signals:
+            info.codeql_workflow = False
+
+        # Measure a linked badge, not Snyk enrollment.
+        readmes = (path for path in paths if path.lower() == "readme.md")
+        readme = next(readmes, None)
+        if readme is None:
+            info.snyk_badge = False
+        else:
+            body = self._exact_file(info.name, info.branch, readme)
+            if body is not None:
+                info.snyk_badge = bool(
+                    re.search(
+                        r"!\[[^]\r\n]*\]\([^\s)]*snyk[^\s)]*"
+                        r"""(?:[ 	]+(?:"[^"]*"|'[^']*'|\([^)]*\)))?[ 	]*\)""",
+                        body,
+                        re.I,
+                    )
+                )
 
     def _count_patterns(
         self,
@@ -752,7 +864,8 @@ class RepoCrawler:
             ".pre-commit-config.yaml",
             branch,
         )
-        files = self._list_files(repo, branch)
+        files, complete = self._tree_paths(repo, branch)
+        self._scan_security(info, files if complete else None)
         info.dark_pattern_count = self._detect_dark_patterns(
             repo,
             branch,
@@ -820,6 +933,7 @@ class RepoCrawler:
         policy_header = "| Repo | License | CI | Workflows | AGENTS.md | Code of Conduct | Contributing | Pre-commit | Last-Updated (UTC) |"  # noqa: E501
         policy_sep = "| ---- | ------- | -- | --------- | --------- | --------------- | ------------ | ---------- | ----------------- |"  # noqa: E501
         policy_rows = []
+        security_rows = []
 
         pattern_header = (
             "| Repo | Dark Patterns | Bright Patterns | Last-Updated (UTC) |"
@@ -892,6 +1006,13 @@ class RepoCrawler:
                     updated=updated,
                 )
             )
+            glyph = {True: "✅", False: "❌", None: "—"}
+            security_rows.append(
+                f"| {repo_link} | {glyph[info.dependabot]} | "
+                f"{glyph[info.secret_scanning]} | "
+                f"{glyph[info.codeql_workflow]} | "
+                f"{glyph[info.snyk_badge]} |"
+            )
             pattern_rows.append(
                 (
                     f"| {repo_link} | {info.dark_pattern_count} | {info.bright_pattern_count} | {updated} |"  # noqa: E501
@@ -908,6 +1029,24 @@ class RepoCrawler:
             ]
         )
         lines.extend(coverage_rows)
+        lines.extend(
+            [
+                "",
+                "## Security & Dependency Health",
+                "",
+                "✅ detected, ❌ not detected in readable evidence, "
+                "— unavailable. "
+                "CodeQL checks workflow files, not GitHub default setup. "
+                "Dependabot checks for a config on the selected ref. "
+                "Snyk checks README badges only.",
+                "",
+                "| Repo | Dependabot | Secret Scanning | CodeQL workflow | "
+                "Snyk (badge) |",
+                "| ---- | ---------- | --------------- | --------------- | "
+                "------------ |",
+                *security_rows,
+            ]
+        )
         lines.extend(
             ["", "## Policies & Automation", policy_header, policy_sep]
         )  # noqa: E501

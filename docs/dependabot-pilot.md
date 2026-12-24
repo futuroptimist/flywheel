@@ -5,7 +5,7 @@ the pilot. At its conclusion, record the outcome, finish review and checks, then
 owner to merge the document. Neither this document nor a green check authorizes a dependency merge,
 broader rollout, repository setting change, deployment or automatic merging.
 
-Last evidence refresh: November 11, 2026 at 07:35 UTC (November 10 at 23:35 PST).
+Last evidence refresh: December 24, 2026 UTC (December 23 PST).
 
 ## Purpose
 
@@ -196,8 +196,58 @@ Use this structure for each entry; do not replace unknown values with assumed su
 - Representative PR review links, exact heads and owner dispositions:
 - Review effort, regression/rework and next action/owner:
 
-No scheduled-cycle entries have been verified yet. Writing this procedure does not install a
-monitoring schedule; any scheduled observation must be set up and verified separately.
+### Later ordinary updater observations (December 2–23 UTC)
+
+The current [pilot configuration][pilot-current-config] still specifies weekly Python and
+GitHub Actions updates, both with an open version-update PR limit of two. The updater job lists
+and retained logs establish the following eight successful ordinary version checks. Each reports
+`command: version` and `security-updates-only: false`.
+
+| Date (UTC) | Source commit | Python run | Actions run | Existing PRs reported (Python / Actions) |
+| --- | --- | --- | --- | --- |
+| December 2 | [cd16334][cycle-before] | [46912173670][pip-dec2] | [46912173736][actions-dec2] | None / #176 |
+| December 9 | [cd16334][cycle-before] | [48333590400][pip-dec9] | [48333590434][actions-dec9] | None / #176 |
+| December 16 | [ceaaf24][cycle-after] | [49829758688][pip-dec16] | [49829758814][actions-dec16] | None / #176 |
+| December 23 | [ceaaf24][cycle-after] | [51365707515][pip-dec23] | [51365707533][actions-dec23] | #183 / #176, #182 |
+
+The job start times recur on successive Wednesdays between 15:13 and 15:15 UTC. That is strong
+evidence consistent with a weekly schedule, but the run event is `dynamic` and retained job
+definitions do not distinguish a scheduled run from an externally requested one. Do not silently
+credit these observations as verified scheduled cycles. The strict counters remain **Python 0/2;
+GitHub Actions 0/2** until the trigger evidence is established. The four later successful pairs
+are a useful result even without that classification. Startup jobs remain separate.
+
+The actual post-startup Dependabot PR records through December 23 contain ten additional updates:
+
+| PR | Update | Disposition at refresh |
+| --- | --- | --- |
+| [#175][pr175] | Setup UV 1 to 7 | Merged November 26 |
+| [#176][pr176] | Setup Python 4 to 7 | Closed November 28, not merged |
+| [#177][pr177] | Black 26.5.1 to 26.10.1 | Merged November 30 |
+| [#178][pr178] | Ruff 0.16.2 to 0.17.4 | Merged November 30 |
+| [#179][pr179] | Claude Code Action 1.0.269 to 1.0.290 | Merged November 30 |
+| [#180][pr180] | Ruff 0.17.4 to 0.17.6 | Merged December 1 |
+| [#181][pr181] | Claude Code Action 1.0.290 to 1.0.296 | Merged December 12 |
+| [#182][pr182] | Claude Code Action 1.0.296 to 1.0.298 | Open at refresh |
+| [#183][pr183] | Ruff 0.17.6 to 0.17.7 | Closed December 23, not merged |
+| [#184][pr184] | Ruff 0.17.6 to 0.17.8 | Open at refresh |
+
+The later queue has one open PR per ecosystem at this refresh. The four observed Actions job
+definitions reported one or two existing PRs, but all still report #176 even though GitHub
+records it closed on November 28. The December 23 Python job reported #183; #183 closed and #184
+opened during that update window. Distinguish the updater's internal existing-PR data from the
+actual repository's current open queue and do not infer that #176 is open or that the startup
+discrepancy is resolved. Normal scheduled cap behavior and cause of the startup discrepancy
+remain unproven.
+
+The review record now establishes recurrent ordinary updater execution and subsequent owner
+dispositions, not a complete per-update upstream or workload audit. The previously recorded
+representative Python review-evidence gap, live Claude sandbox validation limit, and elapsed
+review-time gap remain. The observations support retaining the current manual-review scope,
+not broadening it. The owner can explicitly conclude this pilot as inconclusive rather than
+waiting indefinitely for unavailable trigger evidence; successful conclusion would still need
+all proposed gates below. No schedule, setting, cap, credential, or merge automation is changed
+by this record.
 
 ## Proposed conclusion criteria
 
@@ -270,14 +320,17 @@ dependency edits, messages to other reviewers or automatic merges.
 
 Conclusion date: pending.
 
-Evidence window and successful scheduled cycles: pending.
+Evidence window: November 11–December 23 UTC. Startup and eight later ordinary successful
+checks verified; distinct scheduled trigger evidence remains pending.
 
 Reviewed updates and dispositions: all six initial updates owner-merged. Repair validation is
 recorded above; the broader Python review-evidence gap and live Claude coverage limit remain explicit.
 
 Cap finding and unresolved risks: open, as described above.
 
-Recommendation and rationale: pending.
+Recommendation and rationale: retain the existing two-PR cap and mandatory manual review.
+Ask the owner whether to conclude the pilot as inconclusive or continue observation; do not
+claim success or expand automation with the trigger and cap evidence gaps outstanding.
 
 Owner decision, exact next scope and approval reference: pending.
 
@@ -318,3 +371,25 @@ Owner decision, exact next scope and approval reference: pending.
 [170-greptile]: https://github.com/futuroptimist/f2clipboard/pull/170#issuecomment-6789273891
 [merge174]: https://github.com/futuroptimist/f2clipboard/commit/407c18b48f8b5bf73ff9029237b45e3eb33ddb32
 [merge170]: https://github.com/futuroptimist/f2clipboard/commit/203296a0928903474e804632e84553f7ed166a5f
+
+[pilot-current-config]: https://github.com/futuroptimist/f2clipboard/blob/ceaaf24779adab77d275d5d087f27f10ddc5dd16/.github/dependabot.yml
+[cycle-before]: https://github.com/futuroptimist/f2clipboard/commit/cd163348c969e8f46bb72b8c48b60410e2bcc24e
+[cycle-after]: https://github.com/futuroptimist/f2clipboard/commit/ceaaf24779adab77d275d5d087f27f10ddc5dd16
+[pip-dec2]: https://github.com/futuroptimist/f2clipboard/actions/runs/46912173670
+[actions-dec2]: https://github.com/futuroptimist/f2clipboard/actions/runs/46912173736
+[pip-dec9]: https://github.com/futuroptimist/f2clipboard/actions/runs/48333590400
+[actions-dec9]: https://github.com/futuroptimist/f2clipboard/actions/runs/48333590434
+[pip-dec16]: https://github.com/futuroptimist/f2clipboard/actions/runs/49829758688
+[actions-dec16]: https://github.com/futuroptimist/f2clipboard/actions/runs/49829758814
+[pip-dec23]: https://github.com/futuroptimist/f2clipboard/actions/runs/51365707515
+[actions-dec23]: https://github.com/futuroptimist/f2clipboard/actions/runs/51365707533
+[pr175]: https://github.com/futuroptimist/f2clipboard/pull/175
+[pr176]: https://github.com/futuroptimist/f2clipboard/pull/176
+[pr177]: https://github.com/futuroptimist/f2clipboard/pull/177
+[pr178]: https://github.com/futuroptimist/f2clipboard/pull/178
+[pr179]: https://github.com/futuroptimist/f2clipboard/pull/179
+[pr180]: https://github.com/futuroptimist/f2clipboard/pull/180
+[pr181]: https://github.com/futuroptimist/f2clipboard/pull/181
+[pr182]: https://github.com/futuroptimist/f2clipboard/pull/182
+[pr183]: https://github.com/futuroptimist/f2clipboard/pull/183
+[pr184]: https://github.com/futuroptimist/f2clipboard/pull/184
