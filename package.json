@@ -14,13 +14,15 @@
     "test": "npm run playwright:install && npm run jest -- && npm run playwright",
     "test:ci": "npm run playwright:install && npm run jest -- --coverage --coverageReporters=lcov && npm run playwright",
     "ts-cli:test": "tsx tests/ts-cli/spin.test.ts",
-    "docs:dev": "npm --prefix docs-site run dev"
+    "docs:dev": "npm --prefix docs-site run dev",
+    "vendor:three": "node scripts/vendor-three.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.56.1",
     "@types/node": "^20.16.10",
     "cross-env": "^10.0.0",
+    "esbuild": "0.25.11",
     "eslint": "^10.16.0",
     "globals": "^17.15.0",
     "jest": "^30.5.2",
@@ -30,7 +32,7 @@
     "typescript": "^7.0.2"
   },
   "dependencies": {
-    "three": "^0.185.0"
+    "three": "^0.187.0"
   },
   "engines": {
     "node": "^20.19.0 || ^22.13.0 || >=24"
