@@ -38,6 +38,16 @@ example ``FLYWHEEL_WEBAPP_PORT=8123 python webapp/app.py``. Visit
 [http://localhost:5000](http://localhost:5000) (or your chosen port) and select
 a model. Drag the mouse to rotate and scroll to zoom.
 
+## Updating the bundled Three.js browser files
+
+Three.js r187 no longer packages minified modules. After a locked dependency
+update, run `npm ci` and `npm run vendor:three` to regenerate both served modules
+from the package's unminified build using the locked esbuild version. Commit the
+lockfile and generated files together. The Jest vendoring tests regenerate the
+expected bytes from the installed release, verify the browser module exports,
+and parse an OBJ with the bundled loader. The viewer's import map stays local;
+no CDN or dependency install is needed to run the Flask app.
+
 ## Three.js Demo
 
 Open `viewer/threejs.html` directly in your browser to spin the STL-based flywheel. The script uses the Three.js `STLLoader` and adds simple animated spheres as ball bearings.
