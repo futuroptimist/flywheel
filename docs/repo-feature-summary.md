@@ -6,13 +6,13 @@ This table tracks which flywheel features each related repository has adopted.
 ## Basics
 | Repo | Branch | Commit | Trunk | Stars | Open Issues | Last-Updated (UTC) |
 | ---- | ------ | ------ | ----- | ----- | ----------- | ----------------- |
-| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | main | `93fbcb4` | n/a | 3 | 3 | 2026-12-28 |
+| **[futuroptimist/flywheel](https://github.com/futuroptimist/flywheel)** | main | `b60de33` | ✅ | 3 | 2 | 2026-12-28 |
 | [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | main | `8dbfa83` | ✅ | 0 | 0 | 2026-12-28 |
 | [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | main | `064ae18` | ✅ | 4 | 39 | 2026-12-28 |
 | [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | main | `9259553` | ✅ | 7 | 23 | 2026-12-24 |
-| [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | main | `2fadf49` | ✅ | 1 | 2 | 2026-12-24 |
+| [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | main | `95da179` | ✅ | 1 | 1 | 2026-12-28 |
 | [futuroptimist/f2clipboard](https://github.com/futuroptimist/f2clipboard) | main | `6dd007a` | ✅ | 2 | 0 | 2026-12-24 |
-| [futuroptimist/axel](https://github.com/futuroptimist/axel) | main | `cc3063a` | ✅ | 1 | 2 | 2026-12-28 |
+| [futuroptimist/axel](https://github.com/futuroptimist/axel) | main | `cc3063a` | ✅ | 1 | 3 | 2026-12-28 |
 | [futuroptimist/sigma](https://github.com/futuroptimist/sigma) | main | `a95a9b2` | ✅ | 4 | 0 | 2026-08-09 |
 | [futuroptimist/gitshelves](https://github.com/futuroptimist/gitshelves) | main | `daa0618` | ✅ | 1 | 0 | 2026-11-22 |
 | [futuroptimist/wove](https://github.com/futuroptimist/wove) | main | `df44fd6` | ✅ | 2 | 0 | 2026-12-05 |
@@ -29,7 +29,7 @@ This table tracks which flywheel features each related repository has adopted.
 | [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | ❌ | — | ✅ | 🔶 partial | 2026-12-28 |
 | [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | ❌ | — | ✅ | ⚪ none | 2026-12-28 |
 | [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | ❌ | — | ✅ | pip | 2026-12-24 |
-| [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | ❌ | — | ✅ | 🔶 partial | 2026-12-24 |
+| [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | ❌ | — | ✅ | 🔶 partial | 2026-12-28 |
 | [futuroptimist/f2clipboard](https://github.com/futuroptimist/f2clipboard) | ❌ | — | ✅ | 🚀 uv | 2026-12-24 |
 | [futuroptimist/axel](https://github.com/futuroptimist/axel) | ❌ | — | ✅ | 🔶 partial | 2026-12-28 |
 | [futuroptimist/sigma](https://github.com/futuroptimist/sigma) | ❌ | — | ✅ | 🔶 partial | 2026-08-09 |
@@ -70,7 +70,7 @@ This table tracks which flywheel features each related repository has adopted.
 | [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | ✅ | ✅ | 7 | ✅ | ✅ | ✅ | ✅ | 2026-12-28 |
 | [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | ✅ | ✅ | 15 | ✅ | ✅ | ✅ | ✅ | 2026-12-28 |
 | [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | ✅ | ✅ | 12 | ✅ | ✅ | ✅ | ✅ | 2026-12-24 |
-| [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | ✅ | ✅ | 10 | ✅ | ✅ | ✅ | ✅ | 2026-12-24 |
+| [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | ✅ | ✅ | 10 | ✅ | ✅ | ✅ | ✅ | 2026-12-28 |
 | [futuroptimist/f2clipboard](https://github.com/futuroptimist/f2clipboard) | ✅ | ✅ | 5 | ✅ | ✅ | ✅ | ✅ | 2026-12-24 |
 | [futuroptimist/axel](https://github.com/futuroptimist/axel) | ✅ | ✅ | 8 | ✅ | ✅ | ✅ | ✅ | 2026-12-28 |
 | [futuroptimist/sigma](https://github.com/futuroptimist/sigma) | ✅ | ✅ | 5 | ✅ | ✅ | ✅ | ✅ | 2026-08-09 |
@@ -89,7 +89,7 @@ This table tracks which flywheel features each related repository has adopted.
 | [futuroptimist/futuroptimist](https://github.com/futuroptimist/futuroptimist) | 0 | 1 | 2026-12-28 |
 | [democratizedspace/dspace](https://github.com/democratizedspace/dspace) | 0 | 0 | 2026-12-28 |
 | [futuroptimist/token.place](https://github.com/futuroptimist/token.place) | 0 | 1 | 2026-12-24 |
-| [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | 0 | 5 | 2026-12-24 |
+| [futuroptimist/gabriel](https://github.com/futuroptimist/gabriel) | 0 | 5 | 2026-12-28 |
 | [futuroptimist/f2clipboard](https://github.com/futuroptimist/f2clipboard) | 0 | 1 | 2026-12-24 |
 | [futuroptimist/axel](https://github.com/futuroptimist/axel) | 0 | 1 | 2026-12-28 |
 | [futuroptimist/sigma](https://github.com/futuroptimist/sigma) | 1 | 2 | 2026-08-09 |
