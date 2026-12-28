@@ -19,7 +19,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
-    "@playwright/test": "^1.56.1",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^20.16.10",
     "cross-env": "^10.0.0",
     "esbuild": "0.25.11",
