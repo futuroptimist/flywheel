@@ -1,11 +1,12 @@
 # Dependabot pilot and staged adoption
 
-Status: active pilot; findings incomplete. Keep this document's pull request in draft throughout
-the pilot. At its conclusion, record the outcome, finish review and checks, then ask the repository
-owner to merge the document. Neither this document nor a green check authorizes a dependency merge,
-broader rollout, repository setting change, deployment or automatic merging.
+Status: operational pilot accepted by the repository owner on December 31, 2026 UTC.
+Strict scheduled-trigger and cap-enforcement proof remain incomplete and are tracked separately.
+Finish this document's review and checks before the owner merges it. Neither this document nor a
+green check authorizes broader rollout, dependency merges, repository setting changes, deployments
+or automatic merging.
 
-Last evidence refresh: December 24, 2026 UTC (December 23 PST).
+Last evidence refresh: December 31, 2026 UTC.
 
 ## Purpose
 
@@ -14,7 +15,8 @@ runs reliably, produces a manageable queue, and supports informed compatibility 
 evidence here before choosing the next repository or ecosystem. Configuration presence, successful
 updater jobs and accepted dependency changes are three different kinds of evidence.
 
-Flywheel hosts the cross-repository procedure. The active pilot runs in **f2clipboard**, not Flywheel.
+Flywheel hosts the cross-repository procedure. The completed operational pilot ran in
+**f2clipboard**, not Flywheel.
 Flywheel's [existing configuration](../.github/dependabot.yml) is separate and is unchanged by this
 documentation PR. The [repository inventory](repo-feature-summary.md) is a starting point for later
 coverage audits, not proof that every dependency or security setting is covered.
@@ -163,7 +165,7 @@ and the full representative-review checklist and proposed conclusion gate remain
    backlog with the configured limit. Preserve anomalies and unknowns rather than smoothing them out.
 4. Review representative updates from both ecosystems using the checklist below. Record review time,
    failures, rework and the owner's disposition so the final recommendation reflects real workload.
-5. Append material findings to this draft and update the pending items. Reuse evidence only while the
+5. Append material findings to the pilot record and update the pending items. Reuse evidence only while the
    exact head and relevant base remain unchanged. Report significant failures promptly.
 6. Once **both ecosystems have two successful distinct scheduled weekly cycles**, provide the owner
    a concise findings update even if other exit criteria remain unmet. A requested progress report
@@ -243,17 +245,47 @@ remain unproven.
 The review record now establishes recurrent ordinary updater execution and subsequent owner
 dispositions, not a complete per-update upstream or workload audit. The previously recorded
 representative Python review-evidence gap, live Claude sandbox validation limit, and elapsed
-review-time gap remain. The observations support retaining the current manual-review scope,
-not broadening it. The owner can explicitly conclude this pilot as inconclusive rather than
-waiting indefinitely for unavailable trigger evidence; successful conclusion would still need
-all proposed gates below. No schedule, setting, cap, credential, or merge automation is changed
+review-time gap remain. At that refresh, the observations supported retaining the current manual-review scope,
+not broadening it. The operational conclusion decision remained open; the original stricter
+proposed criteria are retained below. No schedule, setting, cap, credential, or merge automation is changed
 by this record.
 
-## Proposed conclusion criteria
+### Final ordinary updater observations (December 30–31 UTC)
+
+The fifth later pair ran against [6dd007a][cycle-final]. Both updater jobs completed successfully:
+[Python 52778131708][pip-dec30] and [Actions 52778131636][actions-dec30]. Their event remains
+`dynamic`; the retained operational evidence identifies these as ordinary version-update jobs,
+not proof of scheduled origin. This brings the verified later ordinary observations to ten
+successful jobs across five distinct weekly dates, separately from the four startup jobs.
+
+The exact current [configuration][pilot-final-config] is unchanged, Git blob
+`afb53268a3871b6491bb4baafb7c7c57b85f92`: root Python and Actions, weekly, cap two each.
+The last two open PRs in the December 23 snapshot, [#182][pr182] and [#184][pr184], were merged
+on December 24 UTC ([76b5fb8][merge182] and [6dd007a][cycle-final], respectively).
+At the final December 31 readback, an open-PR search returned no results. Later observed open queue counts
+were at or below two per ecosystem; that does not establish that a third otherwise eligible PR
+was refused, that every intervening moment was within the limit, or that the startup anomaly is
+resolved. The distinction between actual queue records and updater-reported existing PRs remains.
+
+On December 31 UTC the repository owner explicitly accepted the **operational** pilot on this
+record: unchanged narrowly scoped configuration, recurrent successful ordinary updater execution,
+and manageable observed queue/dispositions. This is a deliberate revision of the original
+proposed operational exit gate, not a finding that all originally proposed checks passed.
+The stricter scheduled-origin counters remain Python 0/2 and Actions 0/2. The owner retained a
+separate controlled stress-regression investigation for actual third-PR denial and startup
+concurrency. Do not run that experiment on the completed pilot or on a release-critical repository
+without separately approving its test design and side effects.
+
+The review-evidence and active-review-time gaps remain; no full upstream audit or regression-free
+claim follows from owner acceptance. No cap, schedule, security setting, credential, or automation
+has changed.
+
+## Original proposed conclusion criteria (retained for audit)
 
 November 24, 2026 PST is a planning checkpoint derived from the November 10 launch, not an agreed
 deadline or an automatic success date. The proposed assessment window is **at least two weeks**.
-Missing or failed evidence extends observation. Recommend successful completion only when:
+These criteria describe the original stricter proposed gate, not the revised operational decision
+recorded above. Do not mark them complete without independent evidence:
 
 - [ ] Each ecosystem has two successful **distinct scheduled weekly cycles** after launch, with
       links and cycle evidence. Startup jobs, manual runs and retries do not add cycles.
@@ -265,15 +297,16 @@ Missing or failed evidence extends observation. Recommend successful completion 
 - [ ] Observed queue size, review effort and rework are manageable, with the evidence summarized.
 - [ ] The owner has an evidence-backed recommendation to continue, extend, stop or expand narrowly.
 
-The two-cycle notification checkpoint and the broader success criteria are separate. Report the
-checkpoint when reached even if the recommendation is to extend observation or hold expansion.
+The strict two-cycle checkpoint and operational conclusion are separate. The owner has accepted
+the operational pilot; a controlled follow-up may still establish schedule provenance and cap
+enforcement. Keep those evidence requirements explicit rather than crediting them retroactively.
 
 ## Steps after the pilot
 
-1. **Conclude the experiment explicitly.** Fill in the conclusion record below. Summarize updater
-   reliability, PR volume, reviewed outcomes, workload, remaining unknowns and the cap investigation.
-   Choose a recommendation: extend, stop, retain the current scope, or propose a small expansion.
-   The owner makes the decision; elapsed time does not approve it.
+1. **Conclude the experiment explicitly.** The operational pilot has concluded; the record below
+   retains reliability, PR volume, reviewed outcomes, workload gaps and the cap investigation.
+   Continue the existing manual scope. The owner decides on any separately proposed expansion;
+   elapsed time and operational acceptance do not authorize it.
 2. **Finish this documentation PR.** Keep it draft until the pilot concludes, including if the
    conclusion is unsuccessful. Replace provisional findings with the final evidence and decision,
    address review feedback, and verify checks on the final commit. Then present it for owner review
@@ -305,34 +338,49 @@ Send useful changes with direct PR links, without repeating unchanged alerts. Pe
 coverage and settings again. This is a proposed workflow, not authorization for recurring actions,
 dependency edits, messages to other reviewers or automatic merges.
 
-## Pending items and conclusion record
+## Conclusion record and independent follow-up
 
-- [ ] Record Python weekly cycle 1 and cycle 2.
-- [ ] Record Actions weekly cycle 1 and cycle 2.
-- [ ] Reconcile the Actions PR-limit discrepancy and verify subsequent cap behavior.
-- [ ] Complete the upstream/source/runtime assessment for a representative Python update;
-      repair checks and owner dispositions are recorded above.
-- [ ] Complete and record a representative Actions update review and owner disposition.
-- [ ] Deliver the two-cycle findings update, with remaining blockers if any.
-- [ ] Summarize review effort, updater reliability and regression/recovery experience.
-- [ ] Record the owner's conclusion and any separately approved next batch.
+- [x] Record operational conclusion and retained evidence with owner decision.
+- [x] Record five later pairs of successful ordinary updater jobs and actual queue dispositions.
+- [ ] Strictly prove scheduled origin for two cycles per ecosystem, separately from startup.
+- [ ] Reconcile the startup Actions discrepancy and stress-test third-PR denial under controls.
+- [ ] Complete representative upstream/source/runtime review evidence and measure active workload.
 - [ ] Finish review/checks for this document and hand its final merge to the owner.
+- [ ] Obtain separate owner approval for any next batch or automation.
 
-Conclusion date: pending.
+Conclusion date: December 31, 2026 UTC, repository owner accepted the operational pilot.
 
-Evidence window: November 11–December 23 UTC. Startup and eight later ordinary successful
-checks verified; distinct scheduled trigger evidence remains pending.
+Evidence window: November 11–December 31 UTC. Four startup and ten later ordinary successful
+updater checks verified; strict scheduled-trigger evidence remains pending.
 
-Reviewed updates and dispositions: all six initial updates owner-merged. Repair validation is
-recorded above; the broader Python review-evidence gap and live Claude coverage limit remain explicit.
+Reviewed updates and dispositions: all six initial updates owner-merged. Of ten later updates,
+eight merged and two closed unmerged by December 24 UTC. Repair validation is recorded above;
+broader Python review evidence, live Claude coverage and elapsed workload remain explicit gaps.
 
-Cap finding and unresolved risks: open, as described above.
+Cap finding and unresolved risks: later observed queues at or below two per ecosystem, zero open
+at final readback. Third-PR denial is unproven; startup four-versus-two Actions anomaly remains.
+The controlled stress-regression follow-up is separate from the operational conclusion.
 
-Recommendation and rationale: retain the existing two-PR cap and mandatory manual review.
-Ask the owner whether to conclude the pilot as inconclusive or continue observation; do not
-claim success or expand automation with the trigger and cap evidence gaps outstanding.
+### Recommended next batch (proposal only)
 
-Owner decision, exact next scope and approval reference: pending.
+Keep the f2clipboard cap at two per ecosystem and manual review. For the next independently
+approved batch, prefer a single non-release-critical repository with a quiet queue: propose
+[aquiloop][next-repo], GitHub Actions only in `/`, weekly, cap two; no package or firmware
+ecosystems in that batch. Its current repository has an existing [CAD workflow][next-workflow]
+with Actions references and returned no open PRs or Dependabot configuration on the final
+readback; recheck complete workflow scope, config absence, branch/check requirements, artifact
+compatibility, and current queue before any implementation. Changes involving CAD or firmware
+behavior must not be folded into the pilot. Begin with the existing manual merge process only.
+
+Observe distinct ordinary execution dates and actual queue outcomes, review at least one real
+update, and retain provenance uncertainty and anomalous volume. Stop further expansion on
+unexpected queue growth, incompatible versions, failed required checks, or unmanageable rework.
+Record the controlled cap-enforcement result separately; observed bounded queues alone are not
+a guarantee. No parallel portfolio-wide rollout, auto-merge or DSPACE configuration changes.
+The existing proposal is for an owner decision, not approval to write configuration.
+
+Owner decision and exact next scope: operational f2clipboard pilot accepted; no expansion,
+auto-merge or repository-setting change approved by that decision.
 
 [pilot-pr]: https://github.com/futuroptimist/f2clipboard/pull/168
 [pilot-commit]: https://github.com/futuroptimist/f2clipboard/commit/fb5e068f666434aa31dd1525efdcfef7fa02fec3
@@ -393,3 +441,10 @@ Owner decision, exact next scope and approval reference: pending.
 [pr182]: https://github.com/futuroptimist/f2clipboard/pull/182
 [pr183]: https://github.com/futuroptimist/f2clipboard/pull/183
 [pr184]: https://github.com/futuroptimist/f2clipboard/pull/184
+[merge182]: https://github.com/futuroptimist/f2clipboard/commit/76b5fb8a2406402f2dbdc1d2c9ee54fe96df5ec5
+[cycle-final]: https://github.com/futuroptimist/f2clipboard/commit/6dd007a32e029496e6f8c3d0336530854a52e061
+[pilot-final-config]: https://github.com/futuroptimist/f2clipboard/blob/6dd007a32e029496e6f8c3d0336530854a52e061/.github/dependabot.yml
+[pip-dec30]: https://github.com/futuroptimist/f2clipboard/actions/runs/52778131708
+[actions-dec30]: https://github.com/futuroptimist/f2clipboard/actions/runs/52778131636
+[next-repo]: https://github.com/futuroptimist/aquiloop
+[next-workflow]: https://github.com/futuroptimist/aquiloop/blob/main/.github/workflows/cad-render.yml
